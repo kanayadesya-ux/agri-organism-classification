@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgriScan | Agricultural Organism Classification</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <a href="#home" class="logo">🌱 Agri<span>Scan</span></a>
+
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#classification">Classification</a>
+        <a href="#organisms">Organisms</a>
+        <a href="#about">About</a>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="hero-badge">🌿 ARTIFICIAL INTELLIGENCE FOR AGRICULTURE</div>
+
+        <h1>
+          Kenali Organisme Pertanian dengan
+          <span>Artificial Intelligence</span>
+        </h1>
+
+        <p>
+          Identifikasi organisme pertanian dengan mudah melalui teknologi Deep
+          Learning. Cukup unggah gambar dan biarkan AgriScan membantu mengenali
+          jenis organisme.
+        </p>
+
+        <div class="hero-features">
+          <span>✦ AI Powered</span>
+          <span>✦ 12 Organism Classes</span>
+          <span>✦ MobileNetV2</span>
+        </div>
+
+        <a href="#classification" class="primary-button">
+          Mulai Klasifikasi →
+        </a>
+      </div>
+
+      <div class="hero-image">
+        <img
+          src="{{ url_for('static', filename='images/agriscan-farmer.png') }}"
+          alt="AgriScan Agriculture AI Illustration"
+        />
+      </div>
+    </section>
+
+    <!-- CLASSIFICATION SECTION -->
+    <section class="classification-section" id="classification">
+      <div class="section-heading">
+        <span class="section-badge">AI IMAGE CLASSIFICATION</span>
+        <h2>Klasifikasi Organisme</h2>
+        <p>
+          Unggah gambar organisme pertanian untuk mendapatkan hasil identifikasi
+          secara otomatis.
+        </p>
+      </div>
+
+      <div class="classification-container">
+        <!-- UPLOAD CARD -->
+        <div class="upload-card">
+          <div class="card-icon">📷</div>
+
+          <h3>Upload Gambar</h3>
+
+          <p>Pilih atau seret gambar organisme yang ingin kamu identifikasi.</p>
+
+          <form
+            id="uploadForm"
+            method="POST"
+            action="#classification"
+            enctype="multipart/form-data"
+          >
+            <label for="image" class="upload-area" id="dropArea">
+              <div class="upload-symbol">＋</div>
+
+              <h4>Drag & Drop Gambar di Sini</h4>
+
+              <p>Atau klik untuk memilih gambar dari perangkat</p>
+
+              <span>JPG, JPEG, PNG, WEBP · Maksimal 10 MB</span>
+
+              <input
+                type="file"
+                name="image"
+                id="image"
+                accept=".jpg,.jpeg,.png,.webp"
+                required
+              />
+            </label>
+
+            <!-- IMAGE PREVIEW -->
+            <div class="preview-container" id="previewContainer">
+              <div class="preview-heading">
+                <strong>Preview Gambar</strong>
+
+                <button type="button" id="removeImage" class="remove-image">
+                  ✕ Hapus
+                </button>
+              </div>
+
+              <img src="" alt="Preview gambar yang dipilih" id="imagePreview" />
+
+              <p id="fileName"></p>
+            </div>
+
+            <button type="submit" class="predict-button">
+              Mulai Klasifikasi →
+            </button>
+          </form>
+
+          {% if error %}
+          <div class="error-message">{{ error }}</div>
+          {% endif %}
+        </div>
+
+        <!-- RESULT CARD -->
+        <div class="result-card">
+          <div class="card-icon">🔍</div>
+
+          <h3>Hasil Prediksi</h3>
+
+          <p>Hasil identifikasi organisme akan ditampilkan di bagian ini.</p>
+
+          {% if image_path %}
+
+          <div class="prediction-result">
+            <img
+              src="{{ url_for('static', filename=image_path) }}"
+              alt="Uploaded organism image"
+              class="result-image"
+            />
+
+            <div class="prediction-label">
+              <span>Organisme Terdeteksi</span>
+
+              <h2>{{ prediction | title }}</h2>
+
+              <div class="confidence-badge">
+                {{ "%.2f"|format(confidence) }}%
+              </div>
+            </div>
+
+            <p class="result-description">
+              Gambar berhasil diproses menggunakan model Deep Learning
+              MobileNetV2.
+            </p>
+          </div>
+
+          {% else %}
+
+          <div class="empty-result">
+            <div class="empty-result-icon">🌿</div>
+
+            <h4>Belum Ada Hasil Prediksi</h4>
+
+            <p>Silakan unggah gambar untuk memulai proses klasifikasi.</p>
+          </div>
+
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features-section">
+      <div class="feature-item">
+        <div class="feature-icon">🤖</div>
+        <h3>Berbasis AI</h3>
+        <p>Menggunakan teknologi Deep Learning untuk klasifikasi gambar.</p>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">🎯</div>
+        <h3>12 Kategori Organisme</h3>
+        <p>Mengenali 12 jenis organisme dalam dataset pertanian.</p>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">⚡</div>
+        <h3>Cepat dan Mudah</h3>
+        <p>Unggah gambar dan dapatkan hasil klasifikasi secara otomatis.</p>
+      </div>
+    </section>
+
+    <!-- ORGANISM SECTION -->
+    <section class="organisms-section" id="organisms">
+      <div class="section-heading">
+        <span class="section-badge">OUR DATASET</span>
+
+        <h2>12 Kategori Organisme</h2>
+
+        <p>
+          AgriScan dilatih untuk mengenali berbagai jenis organisme yang
+          terdapat dalam dataset pertanian.
+        </p>
+      </div>
+
+      <div class="organism-grid">
+        <div class="organism-card">
+          <img
+            src="{{ url_for('static', filename='images/organisms/ants.png') }}"
+            alt="Ants"
+          />
+          <h3>Ants</h3>
+        </div>
+
+        <div class="organism-card">
+          <img
+            src="{{ url_for('static', filename='images/organisms/bees.png') }}"
+            alt="Bees"
+          />
+          <h3>Bees</h3>
+        </div>
+
+        <div class="organism-card">
+          <img
+            src="{{ url_for('static', filename='images/organisms/beetle.png') }}"
+            alt="Beetle"
+          />
+          <h3>Beetle</h3>
+        </div>
+
+        <div class="organism-card">
+          <img
+            src="{{ url_for('static', filename='images/organisms/catterpillar.png') }}"
+            alt="Caterpillar"
+          />
+          <h3>Caterpillar</h3>
+        </div>
+
+        <div class="organism-card">
+          <img
+            src="{{ url_for('static', filename='images/organisms/earthworms.png') }}"
+            alt="Earthworms"
+          />
+          <h3>Earthworms</h3>
+        </div>
+
+        <div class="organism-card">
+          <img
+            src="{{ url_for('static', filename='images/organisms/earwig.png') }}"
+            alt="Earwig"
+          />
+          <h3>Earwig</h3>
+        </div>
+
+        <div class="organism-card">
+          <img
+            src="{{ url_for('static', filename='images/organisms/grasshopper.png') }}"
+            alt="Grasshopper"
+          />
+          <h3>Grasshopper</h3>
+        </div>
+
+        <div class="organism-card">
+          <img
+            src="{{ url_for('static', filename='images/organisms/moth.png') }}"
+            alt="Moth"
+          />
+          <h3>Moth</h3>
+        </div>
+
+        <div class="organism-card">
+          <img
+            src="{{ url_for('static', filename='images/organisms/slug.png') }}"
+            alt="Slug"
+          />
+          <h3>Slug</h3>
+        </div>
+
+        <div class="organism-card">
+          <img
+            src="{{ url_for('static', filename='images/organisms/snail.png') }}"
+            alt="Snail"
+          />
+          <h3>Snail</h3>
+        </div>
+
+        <div class="organism-card">
+          <img
+            src="{{ url_for('static', filename='images/organisms/wasp.png') }}"
+            alt="Wasp"
+          />
+          <h3>Wasp</h3>
+        </div>
+
+        <div class="organism-card">
+          <img
+            src="{{ url_for('static', filename='images/organisms/weevil.png') }}"
+            alt="Weevil"
+          />
+          <h3>Weevil</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+      <div class="about-content">
+        <span class="section-badge">ABOUT AGRISCAN</span>
+
+        <h2>Teknologi AI untuk Pertanian</h2>
+
+        <p>
+          AgriScan merupakan aplikasi klasifikasi organisme pertanian berbasis
+          citra digital. Aplikasi ini dikembangkan dengan menerapkan dan
+          membandingkan model Convolutional Neural Network (CNN) dan
+          MobileNetV2.
+        </p>
+
+        <p>
+          Model MobileNetV2 digunakan pada aplikasi untuk membantu
+          mengidentifikasi gambar ke dalam salah satu dari 12 kategori
+          organisme.
+        </p>
+
+        <div class="about-model">
+          <div>
+            <strong>Model Utama</strong>
+            <span>MobileNetV2 Fine-Tuning V2</span>
+          </div>
+
+          <div>
+            <strong>Jumlah Kelas</strong>
+            <span>12 Organisme</span>
+          </div>
+
+          <div>
+            <strong>Ukuran Input</strong>
+            <span>224 × 224 Pixels</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-brand">🌱 Agri<span>Scan</span></div>
+
+      <p>Agricultural Organism Classification</p>
+
+      <div class="footer-line"></div>
+
+      <small> © 2026 AgriScan | Agricultural Organism Classification </small>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>

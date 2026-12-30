@@ -1,44 +1,33 @@
-# Agricultural Organism Classification
+# 🌱 AgriScan – Agricultural Organism Classification
 
-## Implementasi dan Perbandingan Model Convolutional Neural Network (CNN) dan MobileNetV2 untuk Klasifikasi Organisme pada Bidang Pertanian Berbasis Citra Digital
+**Implementasi dan Perbandingan Model Convolutional Neural Network (CNN) dan MobileNetV2 untuk Klasifikasi Organisme pada Bidang Pertanian Berbasis Citra Digital**
 
-## 1. Deskripsi Proyek
+## Deskripsi Proyek
 
-Project ini bertujuan untuk mengembangkan aplikasi Artificial Intelligence berbasis web yang dapat melakukan klasifikasi organisme pada bidang pertanian berdasarkan citra digital.
+AgriScan merupakan aplikasi klasifikasi organisme pertanian berbasis citra digital yang memanfaatkan teknologi Deep Learning. Aplikasi ini dikembangkan untuk mengidentifikasi organisme melalui gambar yang diunggah oleh pengguna.
 
-Penelitian ini menggunakan dataset **Agricultural Pests Image Dataset** yang diperoleh dari Kaggle. Model Deep Learning yang digunakan adalah **Convolutional Neural Network (CNN)** dan **MobileNetV2**.
+Proyek ini mengimplementasikan dan membandingkan dua arsitektur Deep Learning, yaitu Convolutional Neural Network (CNN) dan MobileNetV2. Kedua model menghasilkan prediksi beserta persentase confidence sehingga pengguna dapat melihat perbandingan hasil klasifikasi.
 
-Kedua model akan dilatih dan dievaluasi untuk mengetahui perbedaan performanya dalam melakukan klasifikasi gambar. Model yang telah dikembangkan selanjutnya akan diintegrasikan ke dalam aplikasi berbasis web sehingga pengguna dapat mengunggah gambar dan memperoleh hasil prediksi kelas organisme.
+## Tujuan
 
-### Tujuan Proyek
+- Mengembangkan aplikasi klasifikasi organisme pertanian berbasis citra digital.
+- Mengimplementasikan model CNN dan MobileNetV2.
+- Membandingkan performa kedua model berdasarkan hasil evaluasi.
+- Mengintegrasikan model ke dalam aplikasi web menggunakan Flask.
 
-1. Mengembangkan sistem klasifikasi gambar organisme pada bidang pertanian.
-2. Mengimplementasikan model Deep Learning menggunakan CNN.
-3. Mengimplementasikan model Deep Learning menggunakan MobileNetV2.
-4. Membandingkan performa kedua model berdasarkan hasil evaluasi.
-5. Mengembangkan aplikasi AI berbasis web untuk melakukan klasifikasi gambar organisme.
+## Dataset
 
-## 2. Dataset
+Dataset yang digunakan adalah **Agricultural Pests Image Dataset** dari Kaggle.
 
-Dataset yang digunakan dalam project ini adalah **Agricultural Pests Image Dataset** yang diperoleh dari Kaggle.
+Sumber dataset:  
+https://www.kaggle.com/datasets/vencerlanz09/agricultural-pests-image-dataset
 
-### Informasi Dataset
-
-- **Nama Dataset:** Agricultural Pests Image Dataset
-- **Sumber:** Kaggle
-- **Link Dataset:** https://www.kaggle.com/datasets/vencerlanz09/agricultural-pests-image-dataset
-- **Jenis Data:** Image Classification
-- **Jumlah Gambar:** 5.494 gambar
-- **Jumlah Kelas:** 12 kelas
-
-### Daftar Kelas
-
-Dataset terdiri dari 12 kelas organisme, yaitu:
+Dataset terdiri dari 5.494 gambar dengan 12 kelas organisme:
 
 1. Ants
 2. Bees
 3. Beetle
-4. Caterpillar
+4. Catterpillar
 5. Earthworms
 6. Earwig
 7. Grasshopper
@@ -48,109 +37,156 @@ Dataset terdiri dari 12 kelas organisme, yaitu:
 11. Wasp
 12. Weevil
 
-Jumlah gambar dan kelas diperiksa berdasarkan folder dataset yang telah diunduh dan diekstrak.
+### Pembagian Dataset
 
-## 3. Deskripsi Model
+| Data | Jumlah Gambar |
+|---|---:|
+| Training | 3.845 |
+| Validation | 824 |
+| Testing | 825 |
+| **Total** | **5.494** |
 
-Dalam project ini digunakan dua model Deep Learning untuk melakukan klasifikasi gambar dan membandingkan performanya.
+Pembagian dataset dilakukan menggunakan metode stratified splitting agar proporsi kelas tetap terjaga pada setiap subset.
 
-### A. Convolutional Neural Network (CNN)
+## Preprocessing
 
-Convolutional Neural Network (CNN) merupakan arsitektur Deep Learning yang digunakan untuk mengolah data berbentuk gambar.
+Tahapan preprocessing yang dilakukan meliputi:
 
-CNN mempelajari fitur gambar melalui beberapa tahapan, seperti convolution, activation function, pooling, dan proses klasifikasi menggunakan fully connected layer.
+- Pemeriksaan gambar dan validasi file.
+- Mengubah ukuran gambar menjadi 224 × 224 piksel.
+- Menggunakan format warna RGB.
+- Normalisasi nilai piksel untuk model CNN.
+- Menggunakan preprocessing khusus MobileNetV2.
+- Membagi dataset menjadi training, validation, dan testing.
 
-Model CNN akan dikembangkan dan dilatih menggunakan dataset yang telah melalui tahap preprocessing.
+## Model Deep Learning
 
-### B. MobileNetV2
+### 1. Convolutional Neural Network (CNN)
 
-MobileNetV2 merupakan arsitektur Deep Learning yang dirancang agar efisien dalam pemrosesan gambar dengan penggunaan komputasi yang lebih ringan.
+CNN digunakan untuk mempelajari fitur visual dari gambar organisme melalui beberapa lapisan konvolusi dan pooling.
 
-Model ini akan digunakan sebagai pembanding terhadap CNN untuk mengetahui perbedaan performa dalam melakukan klasifikasi organisme pada bidang pertanian.
+Model CNN yang digunakan pada aplikasi adalah CNN Improved.
 
-### Perbandingan Model
+### 2. MobileNetV2
 
-Kedua model akan dibandingkan berdasarkan hasil evaluasi pada data testing untuk mengetahui model yang memberikan performa terbaik.
+MobileNetV2 merupakan arsitektur Deep Learning yang menggunakan pendekatan lightweight sehingga lebih efisien dalam pemrosesan citra.
 
-## 4. Langkah-langkah Instalasi
+Model yang digunakan adalah MobileNetV2 Fine-Tuning V2.
 
-Petunjuk instalasi dan menjalankan aplikasi akan dilengkapi setelah proses pengembangan program selesai.
+## Hasil Evaluasi Model
 
-Secara umum, tahapan instalasi meliputi:
+Berikut hasil evaluasi model pada data testing:
 
-1. Mengunduh atau melakukan clone repository GitHub.
-2. Menginstal library dan dependensi yang dibutuhkan.
-3. Menyiapkan model hasil training.
-4. Menjalankan aplikasi berbasis web.
+| Model | Test Accuracy | Test Loss | Weighted F1-Score |
+|---|---:|---:|---:|
+| CNN Improved | 43,15% | 1,7063 | 40,70% |
+| MobileNetV2 Fine-Tuning V2 | 88,12% | 0,4024 | 88,14% |
 
-### Clone Repository
+Berdasarkan hasil evaluasi, MobileNetV2 Fine-Tuning V2 memperoleh performa lebih tinggi dibandingkan CNN Improved pada eksperimen ini.
+
+## Teknologi yang Digunakan
+
+- Python
+- TensorFlow
+- Keras
+- NumPy
+- Pandas
+- Scikit-learn
+- Matplotlib
+- Pillow
+- Flask
+- HTML
+- CSS
+- JavaScript
+- Git dan GitHub
+- Railway
+
+## Menjalankan Aplikasi Secara Lokal
+
+### 1. Clone Repository
 
 ```bash
 git clone https://github.com/kanayadesya-ux/agri-organism-classification.git
 ```
 
-Masuk ke direktori project:
+### 2. Masuk ke Folder Proyek
 
 ```bash
 cd agri-organism-classification
 ```
 
-## 5. Hasil dan Analisis
+### 3. Buat Virtual Environment
 
-Evaluasi dilakukan untuk mengetahui kemampuan model CNN dan MobileNetV2 dalam mengklasifikasikan gambar organisme.
+```bash
+python -m venv .venv
+```
 
-Metrik evaluasi yang digunakan meliputi:
+### 4. Aktifkan Virtual Environment
 
-- **Accuracy:** Mengukur persentase prediksi yang benar.
-- **Precision:** Mengukur ketepatan prediksi pada setiap kelas.
-- **Recall:** Mengukur kemampuan model dalam mengenali data dari setiap kelas.
-- **F1-Score:** Mengukur keseimbangan antara precision dan recall.
-- **Confusion Matrix:** Menampilkan perbandingan hasil prediksi dengan kelas sebenarnya.
+Windows:
 
-### Perbandingan Hasil Model
+```bash
+.venv\Scripts\activate
+```
 
-Hasil evaluasi kedua model akan ditampilkan dalam tabel berikut setelah proses training dan testing selesai.
+### 5. Instal Dependencies
 
-| Model | Accuracy | Precision | Recall | F1-Score |
-|---|---|---|---|---|
-| CNN | - | - | - | - |
-| MobileNetV2 | - | - | - | - |
+```bash
+pip install -r requirements.txt
+```
 
-Grafik perbandingan dan confusion matrix akan ditambahkan berdasarkan hasil pengujian model.
+### 6. Jalankan Aplikasi
 
-## 6. Web Application
+```bash
+python app.py
+```
 
-Model yang telah dilatih akan diintegrasikan ke dalam aplikasi berbasis web.
+Buka browser dan akses:
 
-Aplikasi ini dirancang agar pengguna dapat:
+```text
+http://127.0.0.1:5000
+```
 
-1. Mengakses halaman aplikasi.
-2. Mengunggah gambar organisme.
-3. Melakukan proses klasifikasi menggunakan model yang tersedia.
-4. Melihat hasil prediksi kelas organisme.
+## Deployment
 
-Pengembangan aplikasi akan memperhatikan desain UI/UX agar mudah digunakan dan responsif.
+Aplikasi AgriScan telah di-deploy menggunakan Railway.
 
-**Teknologi Deployment:** Akan ditentukan setelah implementasi aplikasi selesai.
+**Website:**  
+agri-organism.up.railway.app
 
-## 7. Live Demo
+## Struktur Proyek
 
-Link aplikasi yang telah di-deploy akan ditambahkan setelah proses deployment selesai.
+```text
+agri-organism-classification/
+│
+├── models/
+│   ├── best_cnn.keras
+│   └── mobilenetv2_finetuned_v2.keras
+│
+├── notebooks/
+│   ├── 01_data_exploration.ipynb
+│   └── agriculturalUAP.ipynb
+│
+├── results/
+│
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   ├── images/
+│   │   └── organisms/
+│   ├── js/
+│   │   └── script.js
+│   └── uploads/
+│
+├── templates/
+│   └── index.html
+│
+├── app.py
+├── class_names.json
+├── requirements.txt
+└── README.md
+```
 
-**Live Demo:** Belum tersedia.
+## Author
 
-## 8. Teknologi yang Digunakan
-
-Teknologi dan library yang direncanakan dalam pengembangan project ini meliputi:
-
-- **Python:** Bahasa pemrograman utama.
-- **TensorFlow / Keras:** Pengembangan dan pelatihan model Deep Learning.
-- **NumPy:** Pengolahan data numerik.
-- **Pandas:** Pengolahan dan analisis data.
-- **Matplotlib:** Visualisasi data dan hasil evaluasi.
-- **Scikit-learn:** Evaluasi performa model.
-- **Flask:** Pengembangan aplikasi berbasis web.
-
-## 9. Author
-
-**Kanaya Desya Putri Wijaya-165**
+**Kanaya Desya Putri Wijaya - 202510370110165**

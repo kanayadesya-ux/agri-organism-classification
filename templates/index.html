@@ -43,7 +43,7 @@
         <div class="hero-features">
           <span>✦ AI Powered</span>
           <span>✦ 12 Organism Classes</span>
-          <span>✦ MobileNetV2</span>
+          <span>✦ CNN & MobileNetV2</span>
         </div>
 
         <a href="#classification" class="primary-button">
@@ -63,7 +63,9 @@
     <section class="classification-section" id="classification">
       <div class="section-heading">
         <span class="section-badge">AI IMAGE CLASSIFICATION</span>
+
         <h2>Klasifikasi Organisme</h2>
+
         <p>
           Unggah gambar organisme pertanian untuk mendapatkan hasil identifikasi
           secara otomatis.
@@ -134,35 +136,102 @@
 
           <h3>Hasil Prediksi</h3>
 
-          <p>Hasil identifikasi organisme akan ditampilkan di bagian ini.</p>
+          <p>
+            Hasil identifikasi organisme dari kedua model akan ditampilkan di
+            bagian ini.
+          </p>
 
           {% if image_path %}
 
           <div class="prediction-result">
+            <!-- UPLOADED IMAGE -->
             <img
               src="{{ url_for('static', filename=image_path) }}"
               alt="Uploaded organism image"
               class="result-image"
             />
 
-            <div class="prediction-label">
-              <span>Organisme Terdeteksi</span>
+            <!-- CHECK RECOGNITION STATUS -->
+            {% if is_recognized %}
 
-              <h2>{{ prediction | title }}</h2>
+            <!-- MODEL COMPARISON -->
+            <div class="model-comparison">
+              <!-- CNN RESULT -->
+              <div class="model-result-item">
+                <div class="model-name">
+                  <span>Model 1</span>
+                  <h4>Convolutional Neural Network (CNN)</h4>
+                </div>
 
-              <div class="confidence-badge">
-                {{ "%.2f"|format(confidence) }}%
+                <div class="model-prediction">
+                  <span>Organisme Terdeteksi</span>
+
+                  <h2>{{ cnn_prediction | title }}</h2>
+
+                  <div class="confidence-badge">
+                    {{ "%.2f"|format(cnn_confidence) }}%
+                  </div>
+                </div>
+              </div>
+
+              <!-- MOBILENETV2 RESULT -->
+              <div class="model-result-item">
+                <div class="model-name">
+                  <span>Model 2</span>
+                  <h4>MobileNetV2 Fine-Tuning V2</h4>
+                </div>
+
+                <div class="model-prediction">
+                  <span>Organisme Terdeteksi</span>
+
+                  <h2>{{ mobilenet_prediction | title }}</h2>
+
+                  <div class="confidence-badge">
+                    {{ "%.2f"|format(mobilenet_confidence) }}%
+                  </div>
+                </div>
               </div>
             </div>
 
+            <!-- PREDICTION COMPARISON INFORMATION -->
+            {% if cnn_prediction == mobilenet_prediction %}
+
             <p class="result-description">
-              Gambar berhasil diproses menggunakan model Deep Learning
-              MobileNetV2.
+              Kedua model menghasilkan prediksi kelas organisme yang sama.
+              Persentase menunjukkan tingkat confidence dari masing-masing
+              model.
             </p>
+
+            {% else %}
+
+            <p class="result-description">
+              Kedua model menghasilkan prediksi yang berbeda. Perhatikan hasil
+              masing-masing model sebagai bahan perbandingan klasifikasi.
+            </p>
+
+            {% endif %} {% else %}
+
+            <!-- UNRECOGNIZED IMAGE -->
+            <div class="unrecognized-result">
+              <div class="unrecognized-icon">⚠️</div>
+
+              <h2>Gambar Tidak Dikenali</h2>
+
+              <p>
+                Gambar yang diunggah tidak memenuhi batas confidence untuk
+                dikenali sebagai salah satu dari 12 kategori organisme
+                pertanian.
+              </p>
+
+              <p>Silakan unggah gambar organisme pertanian lainnya.</p>
+            </div>
+
+            {% endif %}
           </div>
 
           {% else %}
 
+          <!-- EMPTY RESULT -->
           <div class="empty-result">
             <div class="empty-result-icon">🌿</div>
 
@@ -180,19 +249,25 @@
     <section class="features-section">
       <div class="feature-item">
         <div class="feature-icon">🤖</div>
+
         <h3>Berbasis AI</h3>
+
         <p>Menggunakan teknologi Deep Learning untuk klasifikasi gambar.</p>
       </div>
 
       <div class="feature-item">
         <div class="feature-icon">🎯</div>
+
         <h3>12 Kategori Organisme</h3>
+
         <p>Mengenali 12 jenis organisme dalam dataset pertanian.</p>
       </div>
 
       <div class="feature-item">
         <div class="feature-icon">⚡</div>
+
         <h3>Cepat dan Mudah</h3>
+
         <p>Unggah gambar dan dapatkan hasil klasifikasi secara otomatis.</p>
       </div>
     </section>
@@ -324,14 +399,19 @@
         </p>
 
         <p>
-          Model MobileNetV2 digunakan pada aplikasi untuk membantu
-          mengidentifikasi gambar ke dalam salah satu dari 12 kategori
+          Kedua model digunakan untuk menghasilkan prediksi dan membandingkan
+          hasil klasifikasi gambar ke dalam salah satu dari 12 kategori
           organisme.
         </p>
 
         <div class="about-model">
           <div>
-            <strong>Model Utama</strong>
+            <strong>Model 1</strong>
+            <span>CNN Improved</span>
+          </div>
+
+          <div>
+            <strong>Model 2</strong>
             <span>MobileNetV2 Fine-Tuning V2</span>
           </div>
 

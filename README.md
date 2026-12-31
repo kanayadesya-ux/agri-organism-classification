@@ -152,7 +152,7 @@ http://127.0.0.1:5000
 Aplikasi AgriScan telah di-deploy menggunakan Railway.
 
 **Website:**  
-agri-organism.up.railway.app
+https://agri-organism.up.railway.app
 
 ## Struktur Proyek
 
